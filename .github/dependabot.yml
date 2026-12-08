@@ -3,15 +3,19 @@ updates:
   # Monitor Python dependencies (uv)
   - package-ecosystem: "uv"
     directory: "/"
+    target-branch: "dev"
     schedule:
       interval: "weekly"
     labels:
       - "dependencies"
       - "python"
+    cooldown:
+      default-days: 7
 
   # Monitor GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
+    target-branch: "dev"
     schedule:
       interval: "weekly"
     groups:
@@ -21,3 +25,5 @@ updates:
     labels:
       - "dependencies"
       - "github-actions"
+    cooldown:
+      default-days: 7
